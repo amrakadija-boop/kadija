@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ms. Trainer – Your Personal Gym Guide</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{ --bs-primary:#7380e6; --bs-primary-rgb:115,128,230; --bs-body-color:#222457; --bs-body-color-rgb:34,36,87; --bs-body-font-family:'Barlow',system-ui,sans-serif; --bs-body-bg:#f7f4ed; }
+.btn-primary{ --bs-btn-bg:#7380e6; --bs-btn-border-color:#7380e6; --bs-btn-hover-bg:#5a66c9; --bs-btn-hover-border-color:#5a66c9; }
+.nav-pills{ --bs-nav-pills-link-active-bg:#7380e6; --bs-nav-link-color:#4b55a6; --bs-nav-link-hover-color:#222457 }
+h1,h2,h3,.navbar-brand,.btn-lg,.stat-value{ font-family:'Barlow Condensed',Impact,sans-serif; letter-spacing:.5px }
+.bg-steel{ background:#4b55a6 }
+.hero{ position:relative; overflow:hidden }
+h2{ color:#4b55a6 }
+.navbar{ --bs-navbar-color:#fff; --bs-navbar-hover-color:#fff; --bs-navbar-active-color:#fff }
+.text-secondary{ color:#222457!important }
+.card{ --bs-card-bg:#fffdf8 }
+.flip{ perspective:1000px; height:250px; cursor:pointer }
+.flip-inner{ position:relative; width:100%; height:100%; transition:transform .6s; transform-style:preserve-3d }
+.flip.flipped .flip-inner{ transform:rotateY(180deg) }
+.flip-face{ position:absolute; inset:0; padding:1.1rem; border-radius:.6rem; display:flex; flex-direction:column; justify-content:space-between; backface-visibility:hidden; -webkit-backface-visibility:hidden }
+.flip-front{ background:#fffdf8; border:1px solid #dee2e6 }
+.flip-back{ background:#4b55a6; color:#fff; transform:rotateY(180deg); font-size:.95rem }
+.flip:hover .flip-front{ border-color:#7380e6 }
+@media (prefers-reduced-motion:reduce){ .flip-inner{ transition:none } }
+.alert{ --bs-alert-color:#222457 }
+.alert-info{ --bs-alert-bg:#e8eafa; --bs-alert-border-color:#c9cff1 }
+.table{ --bs-table-color:#222457; --bs-table-striped-color:#222457; --bs-table-striped-bg:rgba(115,128,230,.12); --bs-table-border-color:#d9dcf0 }
+.form-control::placeholder{ color:#222457; opacity:.5 }
+.hero-plates{ position:absolute; right:-60px; top:50%; transform:translateY(-50%); opacity:.9 }
+.hero h1{ font-size:clamp(3rem,9vw,6.5rem); font-weight:800; line-height:1 }
+section[id]{ scroll-margin-top:70px }
+html{ scroll-behavior:smooth }
+@media print{ .navbar,.hero,#form-section,.nav-pills,.no-print,footer{ display:none!important } }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-sm navbar-dark bg-steel sticky-top">
+  <div class="container">
+    <a class="navbar-brand fs-3 fw-bold" href="#">MS. TRAINER</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#form-section">Your details</a></li>
+        <li class="nav-item"><a class="nav-link" href="#result">Your plan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tips">Tips</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero bg-steel text-white py-5">
+  <svg class="hero-plates d-none d-lg-block" width="420" height="420" viewBox="0 0 420 420" aria-hidden="true">
+    <circle cx="210" cy="210" r="200" fill="#2d3375"/><circle cx="210" cy="210" r="150" fill="#39418a"/>
+    <circle cx="210" cy="210" r="100" fill="#7380e6"/><circle cx="210" cy="210" r="28" fill="#222457"/>
+  </svg>
+  <div class="container py-5 position-relative">
+    <h1 class="mb-4">Find your pace.<br>Train smarter.</h1>
+    <p class="lead text-white-emphasis col-md-7">Enter your details and get a full workout and meal plan matched to your goal, activity level and health.</p>
+    <a class="btn btn-primary btn-lg px-5 mt-3" href="#form-section">Build my plan</a>
+  </div>
+</header>
+
+<main class="container pb-5">
+
+  <section id="form-section" class="pt-5">
+    <h2 class="fw-bold display-5">Your details</h2>
+    <p class="text-secondary mb-4">All fields are required. Nothing is sent anywhere – everything is calculated in your browser.</p>
+    <div class="card shadow-sm"><div class="card-body p-4">
+      <form id="f" class="row g-3" novalidate>
+        <div class="col-md-6"><label class="form-label fw-semibold" for="name">Name</label>
+          <input id="name" class="form-control form-control-lg" type="text" placeholder="e.g. Alex"></div>
+        <div class="col-md-6"><label class="form-label fw-semibold" for="sex">Sex (needed for the calorie formula)</label>
+          <select id="sex" class="form-select form-select-lg"><option value="m">Male</option><option value="f">Female</option></select></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="height">Height (cm)</label>
+          <input id="height" class="form-control form-control-lg" type="number" min="120" max="230" placeholder="180"></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="weight">Weight (kg)</label>
+          <input id="weight" class="form-control form-control-lg" type="number" min="30" max="250" placeholder="75"></div>
+        <div class="col-md-4"><label class="form-label fw-semibold" for="age">Age</label>
+          <input id="age" class="form-control form-control-lg" type="number" min="14" max="90" placeholder="25"></div>
+        <div class="col-md-6"><label class="form-label fw-semibold" for="activity">Activity level</label>
+          <select id="activity" class="form-select form-select-lg">
+            <option value="1.2">Sedentary (desk job/school, little or no exercise)</option>
+            <option value="1.375" selected>Lightly active (exercise 1–3 days a week)</option>
+            <option value="1.55">Moderately active (3–5 days a week)</option>
+            <option value="1.725">Very active (6–7 days a week)</option>
+          </select></div>
+        <div class="col-md-6"><label class="form-label fw-semibold" for="goal">Fitness goal</label>
+          <select id="goal" class="form-select form-select-lg">
+            <option value="fatloss">Fat loss</option>
+            <option value="hypertrophy">Hypertrophy (muscle growth)</option>
+            <option value="recomp">Body recomposition (lose fat and build muscle)</option>
+            <option value="strength">Strength</option>
+            <option value="endurance">Endurance / conditioning</option>
+            <option value="health">General health and fitness</option>
+          </select></div>
+        <div id="muscleBox" class="col-md-6 d-none"><label class="form-label fw-semibold" for="muscle">Muscle you want to focus on</label>
+          <select id="muscle" class="form-select form-select-lg">
+            <option value="">Whole body (no focus)</option>
+            <option value="chest">Chest</option><option value="back">Back</option>
+            <option value="shoulders">Shoulders</option><option value="arms">Arms</option>
+            <option value="legs">Legs</option><option value="glutes">Glutes</option>
+            <option value="core">Abs / core</option>
+          </select></div>
+        <div class="col-12"><label class="form-label fw-semibold" for="health">Health condition</label>
+          <select id="health" class="form-select form-select-lg">
+            <option value="none">No health problems</option>
+            <option value="hypertension">Hypertension (high blood pressure)</option>
+            <option value="diabetes">Type 2 diabetes</option>
+            <option value="back">Back pain / herniated disc</option>
+            <option value="knees">Knee problems</option>
+            <option value="asthma">Asthma</option>
+          </select></div>
+        <div class="col-12">
+          <button class="btn btn-primary btn-lg px-5" type="submit">Generate my plan</button>
+          <div id="err" class="text-danger fw-semibold mt-2" role="alert"></div>
+        </div>
+      </form>
+    </div></div>
+  </section>
+
+  <section id="result" class="pt-5 d-none">
+    <h2 id="title" class="fw-bold display-5 mb-3">Your plan</h2>
+    <div class="row g-3 mb-3" id="stats"></div>
+    <div id="warning"></div>
+
+    <h2 class="fw-bold display-5 mt-5">Workout plan</h2>
+    <p class="text-secondary" id="trainDesc"></p>
+    <div class="nav nav-pills gap-2 my-3" id="trainTabs"></div>
+    <div id="trainPanel"></div>
+
+    <h2 class="fw-bold display-5 mt-5">Meal plan</h2>
+    <p class="text-secondary" id="mealDesc"></p>
+    <div class="nav nav-pills gap-2 my-3" id="mealTabs"></div>
+    <div class="card shadow-sm"><div class="card-body table-responsive" id="mealPanel"></div></div>
+
+    <button class="btn btn-primary btn-lg mt-4 no-print" onclick="window.print()">Print / save as PDF</button>
+  </section>
+
+  <section id="tips" class="pt-5">
+    <h2 class="fw-bold display-5 mb-3">General tips</h2>
+    <div class="card shadow-sm"><ul class="list-group list-group-flush">
+      <li class="list-group-item">Warm up for 5–10 minutes before every session and stretch lightly afterwards.</li>
+      <li class="list-group-item">Sleep 7–9 hours. Muscles grow while you rest, not while you train.</li>
+      <li class="list-group-item">Drink at least 2–3 litres of water a day, more when it is hot or you train hard.</li>
+      <li class="list-group-item">Technique matters more than weight. Start light and add load gradually.</li>
+      <li class="list-group-item">Track your progress by logging weights and reps, and weigh yourself once a week.</li>
+    </ul></div>
+  </section>
+</main>
+
+<footer class="bg-steel text-white py-4 small">
+  <div class="container">Ms. Trainer. This plan is for general information only and does not replace advice from a doctor, dietitian or qualified trainer.</div>
+</footer>
+
+<div class="modal fade" id="exModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h3 class="modal-title fw-bold" id="exTitle"></h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body" id="exBody"></div>
+  </div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const GROUPS = {chest:'Chest',back:'Back',shoulders:'Shoulders',arms:'Arms',legs:'Legs',glutes:'Glutes',core:'Core'};
+const EXERCISES = {
+  chest:['Barbell bench press','Incline dumbbell press','Push-ups','Cable fly'],
+  back:['Lat pulldown','Seated cable row','One-arm dumbbell row','Pull-up (or assisted)'],
+  shoulders:['Dumbbell overhead press','Lateral raise','Face pull','Arnold press'],
+  arms:['Dumbbell biceps curl','Hammer curl','Triceps pushdown','Skull crusher'],
+  legs:['Barbell squat','Romanian deadlift','Leg press','Lunges','Calf raise'],
+  glutes:['Hip thrust','Glute bridge','Bulgarian split squat','Cable kickback'],
+  core:['Plank (hold)','Hanging knee raise','Cable crunch','Russian twist']
+};
+const SWAPS = {
+  knees:{'Barbell squat':'Leg press (shallow range)','Lunges':'Glute bridge','Bulgarian split squat':'Hip thrust'},
+  back:{'Romanian deadlift':'Leg curl machine','Barbell squat':'Leg press','One-arm dumbbell row':'Chest-supported row','Russian twist':'Bird dog','Dumbbell overhead press':'Shoulder press machine'}
+};
+const GOALS = {
+  fatloss:{name:'Fat loss',kcal:-0.20,prot:2.0,sets:3,reps:'12–15',rest:'60 s',cardio:'20–30 min brisk walk or bike after training'},
+  hypertrophy:{name:'Hypertrophy',kcal:0.10,prot:2.0,sets:4,reps:'8–12',rest:'90 s',cardio:'10 min light walk as a warm-up'},
+  recomp:{name:'Body recomposition',kcal:0,prot:2.2,sets:4,reps:'8–12',rest:'75 s',cardio:'15–20 min brisk walk or light cardio after training'},
+  strength:{name:'Strength',kcal:0.05,prot:1.8,sets:5,reps:'3–6',rest:'2–3 min',cardio:'10 min light walk as a warm-up'},
+  endurance:{name:'Endurance',kcal:0,prot:1.4,sets:3,reps:'15–20',rest:'45 s',cardio:'30–40 min run or bike (moderate pace)'},
+  health:{name:'General health',kcal:0,prot:1.6,sets:3,reps:'10–12',rest:'75 s',cardio:'15–20 min walk after training'}
+};
+const SPLITS = {
+  3:[['Full body A',['legs','chest','back','core']],['Full body B',['glutes','shoulders','back','arms']],['Full body C',['legs','chest','shoulders','core']]],
+  4:[['Upper body A',['chest','back','shoulders','arms']],['Lower body A',['legs','glutes','core']],['Upper body B',['back','chest','arms','shoulders']],['Lower body B',['glutes','legs','core']]],
+  5:[['Push – chest/shoulders',['chest','shoulders','arms']],['Pull – back/biceps',['back','arms','core']],['Legs',['legs','glutes','core']],['Upper body',['chest','back','shoulders']],['Legs and core',['glutes','legs','core']]]
+};
+const MEALS = {
+  breakfast:[
+    [['Rolled oats',70,'g'],['Milk or yoghurt',200,'ml'],['Banana',1,'pcs'],['Walnuts',15,'g']],
+    [['Eggs (scrambled)',3,'pcs'],['Wholegrain bread',60,'g'],['Tomato and cucumber',150,'g'],['Olive oil',5,'ml']],
+    [['Greek yoghurt',200,'g'],['Muesli',50,'g'],['Blueberries or strawberries',100,'g'],['Honey',10,'g']]],
+  snack1:[
+    [['Apple',1,'pcs'],['Almonds',25,'g']],
+    [['Cottage cheese',120,'g'],['Wholegrain crackers',30,'g']],
+    [['Protein shake or milk',250,'ml'],['Banana',1,'pcs']]],
+  lunch:[
+    [['Chicken breast (roasted)',150,'g'],['Rice (dry weight)',70,'g'],['Salad with olive oil',200,'g']],
+    [['Lean beef',130,'g'],['Potatoes',250,'g'],['Steamed vegetables',150,'g']],
+    [['Canned tuna',130,'g'],['Wholewheat pasta (dry weight)',80,'g'],['Salad',200,'g']]],
+  snack2:[
+    [['Greek yoghurt',150,'g'],['Fruit',100,'g']],
+    [['Wholegrain bread',40,'g'],['Turkey or chicken slices',50,'g']],
+    [['Hummus',50,'g'],['Carrot and cucumber sticks',150,'g']]],
+  dinner:[
+    [['Salmon or white fish',150,'g'],['Sweet potato or potato',200,'g'],['Broccoli',150,'g']],
+    [['Chicken fillet',150,'g'],['Bulgur or buckwheat (dry weight)',60,'g'],['Roasted peppers/courgette',200,'g']],
+    [['Omelette (3 eggs)',3,'pcs'],['Wholegrain bread',50,'g'],['Mixed salad',200,'g']]]
+};
+const SLOTS = [['breakfast','Breakfast',25],['snack1','Snack',10],['lunch','Lunch',30],['snack2','Snack',10],['dinner','Dinner',25]];
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+const POSES = {
+  squat:[[[100,18,100,34,106,44,98,32,100,72,100,104,106,135]],[[94,44,88,58,98,62,90,56,70,92,112,92,104,135]]],
+  hinge:[[[100,20,100,36,103,54,106,76,98,72,100,104,100,135]],[[132,56,118,62,120,82,122,104,82,72,92,104,98,135]]],
+  lunge:[[[100,20,100,36,102,56,102,78,100,72,100,104,100,135]],[[100,26,100,42,102,60,102,80,100,78,138,84,138,135],0,[80,118,56,128]]],
+  bridge:[[[46,124,60,126,76,128,90,128,96,126,122,100,136,130]],[[46,124,60,126,76,128,90,128,92,100,128,96,138,130]]],
+  bench:[[[36,94,54,98,54,78,54,60,94,98,128,90,130,128],[[28,106,120,106]]],[[36,94,54,98,66,96,56,84,94,98,128,90,130,128],[[28,106,120,106]]]],
+  pushup:[[[40,90,52,95,51,114,50,133,100,114,126,123,150,133]],[[42,114,55,120,78,118,55,133,100,126,126,130,150,133]]],
+  plank:[[[42,99,55,105,55,133,80,133,105,120,128,127,150,134]],[[42,99,55,105,55,133,80,133,105,131,128,133,150,134]]],
+  crunch:[[[48,122,62,126,60,112,50,118,100,126,126,100,140,130]],[[62,98,74,104,72,90,58,94,100,126,126,100,140,130]]],
+  kneeraise:[[[98,32,100,46,105,30,106,14,100,84,104,112,98,132],[[90,14,122,14]]],[[98,32,100,46,105,30,106,14,100,84,134,80,130,110],[[90,14,122,14]]]],
+  row:[[[132,56,118,62,120,82,122,104,82,72,92,104,98,135]],[[132,56,118,62,98,70,110,84,82,72,92,104,98,135]]],
+  pullup:[[[98,32,100,46,105,30,106,14,100,84,104,112,98,132],[[90,14,122,14]]],[[98,18,100,30,112,38,106,14,100,68,104,96,98,116],[[90,14,122,14]]]],
+  press:[[[100,20,100,36,108,50,104,34,100,74,100,104,102,135]],[[96,22,100,36,110,24,106,8,100,74,100,104,102,135]]],
+  raise:[[[100,20,100,36,101,54,102,72,100,74,100,104,102,135]],[[100,20,100,36,114,38,130,36,100,74,100,104,102,135]]],
+  facepull:[[[100,20,100,36,116,38,132,37,100,74,100,104,102,135]],[[100,20,100,36,90,38,108,26,100,74,100,104,102,135]]],
+  curl:[[[100,20,100,36,102,54,104,75,100,74,100,104,102,135]],[[100,20,100,36,102,54,116,40,100,74,100,104,102,135]]],
+  pushdown:[[[100,20,100,36,102,54,118,46,100,74,100,104,102,135]],[[100,20,100,36,102,54,104,75,100,74,100,104,102,135]]],
+  calf:[[[100,20,100,36,102,54,103,76,100,74,100,104,100,135]],[[100,13,100,29,102,47,103,69,100,67,100,98,104,128],[[104,128,112,135]]]],
+  legpress:[[[20,88,30,96,40,110,58,108,60,118,88,88,110,120],[[114,102,114,134]]],[[20,88,30,96,40,110,58,108,60,118,100,100,140,84],[[144,68,144,100]]]]
+};
+const WEIGHTED = ['squat','hinge','lunge','bench','row','press','raise','curl'];
+const FORM = {
+  squat:['Stand|Bottom','Feet shoulder-width apart, bar on your upper back, chest up|Sit your hips back and down until thighs are about parallel|Push through your whole foot to stand up','Knees caving inwards|Heels lifting off the floor|Rounding the lower back'],
+  hinge:['Stand|Hinged','Soft knees, weight close to your thighs|Push your hips back with a flat back until you feel a hamstring stretch|Drive your hips forward to stand tall','Rounding the back|Letting the weight drift away from your legs|Squatting instead of hinging'],
+  lunge:['Stand|Bottom','Take a long step forward, torso upright|Lower until both knees are about 90°|Push through the front heel to return','Front knee collapsing inwards|Steps that are too short|Leaning far forward'],
+  bridge:['Start|Top','Lie on your back, knees bent, feet flat|Push through your heels and squeeze your glutes to lift your hips|Pause at the top, then lower with control','Arching the lower back|Pushing through the toes|Not fully extending the hips'],
+  bench:['Top|Bottom','Lie back with feet flat and shoulder blades pinched together|Lower the weight to mid-chest, elbows about 45° from your body|Press up until your arms are straight','Bouncing the bar off the chest|Flaring elbows out to 90°|Lifting your hips off the bench'],
+  pushup:['Top|Bottom','Hands under shoulders, body in a straight line|Lower your chest to just above the floor|Push back up without letting the hips sag','Sagging hips|Elbows flaring wide|Half repetitions'],
+  plank:['Correct|Mistake: hips sag','Elbows under shoulders, forearms on the floor|Squeeze glutes and abs to keep a straight line|Breathe normally while you hold','Hips sagging|Hips piked too high|Holding your breath'],
+  crunch:['Start|Top','Lie on your back with knees bent|Curl your ribs towards your hips|Lower slowly without relaxing completely','Pulling on the neck|Using momentum|Lifting the lower back off the floor'],
+  kneeraise:['Hang|Knees up','Grip the bar with shoulders pulled down|Lift your knees towards your chest by curling the pelvis|Lower slowly without swinging','Swinging|Lifting only the legs, not the pelvis|Shrugging the shoulders'],
+  row:['Start|Pull','Hinge forward with a flat back|Pull your elbow back towards your hip and squeeze the shoulder blade|Lower the weight under control','Jerking with the lower back|Shrugging|Twisting the torso'],
+  pullup:['Hang|Top','Grip slightly wider than shoulders, shoulders pulled down|Pull your elbows towards your ribs until your chin is over the bar (or the bar reaches your chest)|Lower slowly to a full hang','Swinging|Half repetitions|Pulling with the neck'],
+  press:['Start|Top','Weights at shoulder height, core tight|Press straight up until your arms are almost straight|Lower back to shoulder height','Arching the lower back|Pressing forward instead of up|Shrugging at the top'],
+  raise:['Start|Top','Slight bend in the elbows, use light weights|Raise your arms until they are level with your shoulders|Lower slowly','Swinging the body|Lifting above shoulder height|Using weights that are too heavy'],
+  facepull:['Start|Pull','Cable at upper-chest height, arms straight|Pull the rope towards your face with elbows high and wide|Squeeze your shoulder blades, then return slowly','Leaning back|Elbows dropping|Using too much weight'],
+  curl:['Start|Top','Elbows pinned to your sides|Curl the weight up without swinging|Lower slowly to full extension','Swinging the torso|Elbows drifting forward|Dropping the weight quickly'],
+  pushdown:['Start|Extended','Elbows tucked in at your sides|Extend your arms fully and squeeze the triceps|Return until forearms are just past 90°','Elbows flaring out|Leaning over the weight|Moving the shoulders'],
+  calf:['Down|Up','Balls of your feet on the floor or a step|Rise as high as you can onto your toes|Pause, then lower slowly','Bouncing|Short range of motion|Bending the knees'],
+  legpress:['Start|Extended','Feet shoulder-width on the platform, lower back on the pad|Lower until your knees are about 90°|Press back up without locking the knees','Locking out the knees|Hips lifting off the seat|Going too deep']
+};
+const EXINFO = {
+  'Barbell bench press':['bench','Chest, triceps, front shoulders','Keep your wrists straight and stacked over your elbows.'],
+  'Incline dumbbell press':['bench','Upper chest, shoulders','Set the bench to about 30°. A steeper angle shifts work to the shoulders.'],
+  'Push-ups':['pushup','Chest, triceps, core','Too hard? Put your hands on a bench. Too easy? Slow the lowering phase.'],
+  'Cable fly':['bench','Chest','Keep a slight elbow bend and think of hugging a tree. The illustration shows the same pressing position.'],
+  'Lat pulldown':['pullup','Lats, biceps','Lean back slightly and pull the bar to your upper chest.'],
+  'Seated cable row':['row','Mid back, lats, biceps','Sit tall and pull the handle to your belly button. The illustration shows the same pulling movement.'],
+  'One-arm dumbbell row':['row','Lats, mid back','Support yourself on a bench and keep your hips square.'],
+  'Pull-up (or assisted)':['pullup','Lats, biceps, upper back','Use a resistance band or assist machine if you cannot do a full rep yet.'],
+  'Dumbbell overhead press':['press','Shoulders, triceps','Squeeze your glutes to avoid leaning back.'],
+  'Lateral raise':['raise','Side shoulders','Side-view drawing: in the real exercise your arms move out to the sides, not forward. Lead with your elbows.'],
+  'Face pull':['facepull','Rear shoulders, upper back','Great for posture. Use a light weight and slow reps.'],
+  'Arnold press':['press','All three shoulder heads','Start with palms facing you and rotate them outwards as you press.'],
+  'Dumbbell biceps curl':['curl','Biceps','Rotate your palm upwards as you lift.'],
+  'Hammer curl':['curl','Biceps, forearms','Keep palms facing each other the whole time.'],
+  'Triceps pushdown':['pushdown','Triceps','Only your forearms should move.'],
+  'Skull crusher':['pushdown','Triceps','Lie on a bench and lower the weight towards your forehead. The drawing shows the same elbow-extension movement.'],
+  'Barbell squat':['squat','Quads, glutes, core','Brace your core before every rep. Start with an empty bar.'],
+  'Romanian deadlift':['hinge','Hamstrings, glutes, lower back','The movement is hips back, not down. Stop when you feel the hamstring stretch.'],
+  'Leg press':['legpress','Quads, glutes','Never lock your knees out hard at the top.'],
+  'Leg press (shallow range)':['legpress','Quads, glutes','Stop at about 90° knee bend to protect the knees.'],
+  'Lunges':['lunge','Quads, glutes','Take big steps so the shin of your front leg stays near vertical.'],
+  'Calf raise':['calf','Calves','Use a full range of motion and pause at the top.'],
+  'Hip thrust':['bridge','Glutes, hamstrings','Rest your upper back on a bench. Tuck your chin and keep your ribs down.'],
+  'Glute bridge':['bridge','Glutes, hamstrings','Squeeze your glutes hard at the top for one second.'],
+  'Bulgarian split squat':['lunge','Quads, glutes','Put your back foot on a bench and keep most of the weight on the front leg.'],
+  'Cable kickback':[null,'Glutes','Attach the strap to your ankle, hold the machine, and kick the leg straight back without arching your back. Squeeze at the end and return slowly.'],
+  'Plank (hold)':['plank','Core, shoulders','Quality beats time. Stop when your hips start to sag.'],
+  'Hanging knee raise':['kneeraise','Lower abs, hip flexors','Curl your pelvis up instead of just lifting your thighs.'],
+  'Cable crunch':['crunch','Abs','Kneel at a cable machine and crunch down. The illustration shows the same crunching movement.'],
+  'Russian twist':['crunch','Obliques, abs','Sit leaning back slightly and rotate your torso, not just your arms. The drawing shows the basic crunch position.'],
+  'Leg curl machine':[null,'Hamstrings','Sit or lie on the machine, curl your heels towards your glutes, and lower slowly. A back-friendly hamstring exercise.'],
+  'Chest-supported row':['row','Mid back, lats','The chest pad removes strain from your lower back.'],
+  'Bird dog':[null,'Core, glutes, lower back','On hands and knees, extend the opposite arm and leg until they are level with your body. Keep your hips still and hold for 2 seconds.'],
+  'Shoulder press machine':['press','Shoulders, triceps','Adjust the seat so the handles start at shoulder height.']
+};
+
+function figure(pose, weighted){
+  const [joints, extraLines, backLeg] = pose;
+  const point = n => [joints[n * 2], joints[n * 2 + 1]];
+  const head = point(0), shoulder = point(1), elbow = point(2), hand = point(3);
+  const hip = point(4), knee = point(5), foot = point(6);
+  const line = (a, b, style = '') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${style}/>`;
+
+  let equipment = '';
+  (extraLines || []).forEach(l => {
+    equipment += line([l[0], l[1]], [l[2], l[3]], 'stroke="#adb5bd" stroke-width="4"');
+  });
+
+  let otherLeg = '';
+  if(backLeg){
+    const backKnee = [backLeg[0], backLeg[1]], backFoot = [backLeg[2], backLeg[3]];
+    otherLeg = line(hip, backKnee, 'opacity=".5"') + line(backKnee, backFoot, 'opacity=".5"');
+  }
+
+  const body = otherLeg + line(shoulder, hip) + line(hip, knee) + line(knee, foot);
+  const arm = line(shoulder, elbow) + line(elbow, hand);
+  const weight = weighted ? `<circle cx="${hand[0]}" cy="${hand[1]}" r="7" fill="#ff7a1a"/>` : '';
+
+  return `<svg viewBox="0 0 170 145" class="w-100 bg-white border rounded" role="img">
+    <line x1="0" y1="136" x2="170" y2="136" stroke="#adb5bd"/>
+    ${equipment}
+    <g stroke="#222457" stroke-width="5" stroke-linecap="round">${body}</g>
+    <g stroke="#7380e6" stroke-width="4.5" stroke-linecap="round">${arm}</g>
+    <circle cx="${head[0]}" cy="${head[1]}" r="9" fill="#fff" stroke="#222457" stroke-width="3"/>
+    ${weight}
+  </svg>`;
+}
+
+function showExercise(name){
+  const [pattern, muscles, tip] = EXINFO[name] || [null, '', 'Ask a trainer to demonstrate this exercise.'];
+  const f = pattern ? FORM[pattern] : null;
+  let html = '';
+  if(f){
+    const labels = f[0].split('|');
+    html += '<div class="row g-3 mb-3">' + [0,1].map(i => `<div class="col-6">${figure(POSES[pattern][i], WEIGHTED.includes(pattern))}
+      <div class="text-center fw-semibold mt-1">${labels[i]}</div></div>`).join('') + '</div>'
+      + '<p class="text-secondary small">Simplified side-view drawing of the movement. Similar exercises share the same movement pattern.</p>';
+  }
+  html += `<p><b>Muscles worked:</b> ${muscles.split(', ').map(m => `<span class="badge text-bg-primary me-1">${m}</span>`).join('')}</p>`;
+  if(f){
+    html += '<h5 class="fw-bold">How to do it</h5><ol>' + f[1].split('|').map(x => `<li>${x}</li>`).join('') + '</ol>'
+          + '<h5 class="fw-bold">Common mistakes</h5><ul>' + f[2].split('|').map(x => `<li>${x}</li>`).join('') + '</ul>';
+  }
+  html += `<div class="alert alert-info mb-0"><b>Coach tip:</b> ${tip}</div>`;
+  $('exTitle').textContent = name;
+  $('exBody').innerHTML = html;
+  bootstrap.Modal.getOrCreateInstance($('exModal')).show();
+}
+
+const $ = id => document.getElementById(id);
+const roundTo = (n, step=5) => Math.round(n/step)*step;
+const showError = t => { $('err').textContent = t; };
+
+$('goal').addEventListener('change', () => {
+  $('muscleBox').classList.toggle('d-none', !['hypertrophy','recomp'].includes($('goal').value));
+});
+
+const bmr = (sex, kg, cm, age) => 10*kg + 6.25*cm - 5*age + (sex === 'm' ? 5 : -161);
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = {
+    name:$('name').value.trim(), sex:$('sex').value,
+    cm:+$('height').value, kg:+$('weight').value, age:+$('age').value,
+    act:+$('activity').value, goal:$('goal').value,
+    muscle:['hypertrophy','recomp'].includes($('goal').value) ? $('muscle').value : '',
+    health:$('health').value
+  };
+  if(!d.name) return showError('Please enter your name.');
+  if(!(d.cm>=120 && d.cm<=230)) return showError('Height must be between 120 and 230 cm.');
+  if(!(d.kg>=30 && d.kg<=250)) return showError('Weight must be between 30 and 250 kg.');
+  if(!(d.age>=14 && d.age<=90)) return showError('Age must be between 14 and 90.');
+  showError('');
+  render(d);
+});
+
+function render(d){
+  const g = GOALS[d.goal];
+  const bmi = d.kg / Math.pow(d.cm/100, 2);
+  const tdee = bmr(d.sex,d.kg,d.cm,d.age) * d.act;
+  const kcal = roundTo(tdee * (1 + g.kcal), 10);
+  const protein = Math.round(d.kg * g.prot);
+  const fat = Math.round(kcal * 0.27 / 9);
+  const carbs = Math.round((kcal - protein*4 - fat*9) / 4);
+  const days = trainingDays(d.act);
+
+  $('title').textContent = d.name + "'s plan – " + g.name + (d.muscle ? ' (focus: ' + GROUPS[d.muscle].toLowerCase() + ')' : '');
+  $('stats').innerHTML = [
+    [kcal,'kcal per day'],[protein+' g','protein'],[carbs+' g','carbohydrates'],[fat+' g','fat'],
+    [bmi.toFixed(1),'BMI ('+bmiLabel(bmi)+')'],[days+'×','workouts per week']
+  ].map(s => `<div class="col-6 col-md-4 col-lg-2"><div class="bg-steel text-white rounded p-3 h-100">
+      <div class="stat-value fs-1 fw-bold lh-1">${s[0]}</div><small class="text-white opacity-75">${s[1]}</small></div></div>`).join('');
+  $('warning').innerHTML = healthNotes(d);
+
+  buildWorkout(d, g, days);
+  buildMeals(d, kcal);
+  $('result').classList.remove('d-none');
+  $('result').scrollIntoView({behavior:'smooth'});
+}
+
+function bmiLabel(bmi){
+  if(bmi < 18.5) return 'underweight';
+  if(bmi < 25) return 'healthy';
+  if(bmi < 30) return 'overweight';
+  return 'obese';
+}
+
+function trainingDays(activity){
+  if(activity <= 1.375) return 3;
+  if(activity <= 1.55) return 4;
+  return 5;
+}
+
+function healthNotes(d){
+  const notes = {
+    hypertension:'<b>Hypertension:</b> avoid holding your breath while lifting and skip maximal loads. Train at a moderate intensity, keep salt under 5 g a day and eat more potassium-rich foods (bananas, vegetables). Check with your doctor before starting.',
+    diabetes:'<b>Type 2 diabetes:</b> choose low glycaemic index foods (wholegrains, vegetables), do not skip meals and monitor your blood sugar before and after training. Always carry a fast-acting sugar source. Agree this plan with your doctor.',
+    back:'<b>Back problems:</b> exercises that load the spine heavily have been replaced. Keep a neutral spine, avoid jerking movements and stop if you feel pain that radiates into the leg. See a doctor or physiotherapist first.',
+    knees:'<b>Knee problems:</b> deep squats and lunges have been swapped for gentler options. Do not go deeper than 90° at the knee and strengthen your hamstrings and glutes. If pain persists, see an orthopaedic specialist.',
+    asthma:'<b>Asthma:</b> bring your inhaler to training, extend your warm-up to 10–15 minutes and avoid hard exercise in cold or polluted air. Take longer rests whenever you need them.'
+  };
+  let html = '';
+  if(notes[d.health]) html += `<div class="alert alert-warning">${notes[d.health]}</div>`;
+  if(d.goal === 'recomp') html += '<div class="alert alert-info"><b>Body recomposition:</b> you eat at maintenance calories with high protein and train with progressive overload (slowly adding weight or reps), so fat drops while muscle grows. Progress is slower than a pure cut or bulk. Measure your waist and take photos every 4 weeks instead of relying only on the scale.</div>';
+  if(d.age < 18) html += '<div class="alert alert-warning"><b>Under 18:</b> do not cut calories aggressively and avoid very heavy loads until your technique is solid. Training under supervision is recommended.</div>';
+  return html;
+}
+
+function swapExercise(name, health){
+  const swaps = SWAPS[health];
+  if(swaps && swaps[name]) return swaps[name];
+  return name;
+}
+
+function exerciseCard(muscle, exercise, setsText, rest){
+  const info = EXINFO[exercise] || [null, '', 'Ask a trainer to demonstrate this exercise.'];
+  return `<div class="col-12 col-sm-6 col-lg-4">
+    <div class="flip"><div class="flip-inner">
+      <div class="flip-face flip-front">
+        <span class="badge text-bg-primary align-self-start">${muscle}</span>
+        <div><h4 class="fw-bold mb-1">${exercise}</h4><div class="fs-5">${setsText}</div><div class="text-secondary">Rest: ${rest}</div></div>
+        <small class="text-secondary">Click to flip</small>
+      </div>
+      <div class="flip-face flip-back">
+        <div><b>Muscles:</b> ${info[1] || '-'}<p class="mt-2 mb-0">${info[2]}</p></div>
+        <button class="btn btn-light btn-sm guide-btn" data-ex="${exercise}">Full form guide</button>
+      </div>
+    </div></div>
+  </div>`;
+}
+
+function buildWorkout(d, g, days){
+  const split = SPLITS[days];
+  let description = days + ' workouts per week; use the other days for rest or a light walk. Sets are written as sets × reps. Click a card to flip it, then open the full form guide.';
+  if(d.muscle) description += ' Your focus muscle gets an extra exercise and set.';
+  $('trainDesc').textContent = description;
+
+  makeTabs('trainTabs', split.map((day, i) => 'Day ' + (i + 1)), dayIndex => {
+    const [dayName, muscleGroups] = split[dayIndex];
+    let cards = '';
+
+    muscleGroups.forEach(group => {
+      const isFocus = d.muscle === group;
+      const howMany = isFocus ? 3 : 2;
+      const list = EXERCISES[group];
+
+      for(let i = 0; i < howMany; i++){
+        const exercise = swapExercise(list[(i + dayIndex) % list.length], d.health);
+        let sets = g.sets;
+        if(isFocus && i === 0) sets = sets + 1;
+        let setsText = sets + ' × ' + g.reps;
+        if(exercise.includes('Plank')) setsText = '3 × 30–60 s';
+        const label = isFocus ? GROUPS[group] + ' (focus)' : GROUPS[group];
+        cards += exerciseCard(label, exercise, setsText, g.rest);
+      }
+    });
+
+    $('trainPanel').innerHTML = `<h3 class="fw-bold mb-3">${dayName}</h3>
+      <div class="row g-3">${cards}</div>
+      <div class="alert alert-info mt-3 mb-0"><b>Cardio:</b> ${g.cardio}</div>`;
+  });
+}
+
+function buildMeals(d, kcal){
+  const scale = kcal / 2000;
+  const diabetic = d.health === 'diabetes';
+
+  let note = 'Portions are scaled to ' + kcal + ' kcal per day. Amounts are approximate (dry weight for rice, pasta and grains).';
+  if(d.health === 'hypertension') note += ' Cook without adding salt.';
+  if(diabetic) note += ' Choose wholegrain options and do not add honey or sugar.';
+  $('mealDesc').textContent = note;
+
+  makeTabs('mealTabs', DAYS.map(day => day.slice(0, 3)), dayIndex => {
+    let rows = '';
+
+    SLOTS.forEach(([key, label, share]) => {
+      const options = MEALS[key];
+      const meal = options[dayIndex % options.length];
+      const foods = [];
+
+      meal.forEach(([food, amount, unit]) => {
+        let quantity = roundTo(amount * scale);
+        if(unit === 'pcs') quantity = Math.max(1, Math.round(amount * scale));
+        if(diabetic) food = food.replace('Honey', 'Cinnamon').replace('Potatoes', 'Sweet potatoes');
+        foods.push(quantity + ' ' + unit + ' ' + food.toLowerCase());
+      });
+
+      const mealKcal = Math.round(kcal * share / 100 / 10) * 10;
+      rows += `<tr><td><b>${label}</b></td><td>${foods.join('<br>')}</td><td>~${mealKcal}</td></tr>`;
+    });
+
+    $('mealPanel').innerHTML = `<h3 class="fw-bold mb-3">${DAYS[dayIndex]}</h3>
+      <table class="table table-striped align-middle mb-0">
+        <thead><tr><th>Meal</th><th>What to eat</th><th>Target kcal</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p class="text-secondary mt-3 mb-0">Drink 2–3 litres of water. If a meal does not suit you, swap it for another from the same part of the day.</p>`;
+  });
+}
+
+function makeTabs(id, labels, draw){
+  const box = $(id);
+  box.innerHTML = labels.map((l,i) => `<button class="nav-link${i?'':' active'}" data-i="${i}">${l}</button>`).join('');
+  box.onclick = e => {
+    const b = e.target.closest('.nav-link'); if(!b) return;
+    box.querySelectorAll('.nav-link').forEach(t => t.classList.remove('active'));
+    b.classList.add('active'); draw(+b.dataset.i);
+  };
+  draw(0);
+}
+
+$('trainPanel').addEventListener('click', e => {
+  const btn = e.target.closest('.guide-btn');
+  if(btn){ showExercise(btn.dataset.ex); return; }
+  const card = e.target.closest('.flip');
+  if(card) card.classList.toggle('flipped');
+});
+</script>
+</body>
+</html>
